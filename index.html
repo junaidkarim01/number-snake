@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Number Snake — Math Mash</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="wrap">
+  <div id="hud">
+    <div class="stat">Score<b id="score">0</b></div>
+    <div class="stat">Best<b id="best">0</b></div>
+    <div class="stat">Lives<div id="lives">❤️❤️❤️</div></div>
+  </div>
+
+  <div id="problemBar">
+    <div class="label" id="problemLabel">Eat the correct answer</div>
+    <div id="problem"><span class="q">3 <span class="op">+</span> 4</span> <span class="eq">= ?</span></div>
+  </div>
+
+  <div id="boardArea"><div id="stageWrap">
+    <canvas id="game"></canvas>
+    <button id="pauseBtn">⏸</button>
+
+    <!-- MAIN MENU -->
+    <div class="overlay" id="menuScreen">
+      <div class="logo">🐍🍎</div>
+      <h1>Number Snake</h1>
+      <div class="menuBest">🏆 Best <b id="menuBest">0</b></div>
+      <div class="settings">
+        <div class="setrow"><span>Mode</span><div class="seg" data-key="mode">
+          <button data-val="addsub" class="on"><span class="ops">+ −</span></button>
+          <button data-val="muldiv"><span class="ops">× ÷</span></button>
+          <button data-val="mixed">🎲 Mix</button>
+        </div></div>
+        <div class="setrow"><span>Difficulty</span><div class="seg" data-key="difficulty">
+          <button data-val="easy">Easy</button>
+          <button data-val="medium" class="on">Medium</button>
+          <button data-val="hard">Hard</button>
+        </div></div>
+        <div class="setrow"><span>Speed</span><div class="seg" data-key="speed">
+          <button data-val="slow">🐢 Slow</button>
+          <button data-val="normal" class="on">🚶 Normal</button>
+          <button data-val="fast">🐇 Fast</button>
+        </div></div>
+        <div class="setrow"><span>Theme</span><div class="seg cols2" data-key="theme">
+          <button data-val="garden" class="on">🌱 Garden</button>
+          <button data-val="neon">🌌 Neon</button>
+          <button data-val="candy">🍭 Candy</button>
+          <button data-val="ocean">🌊 Ocean</button>
+        </div></div>
+      </div>
+      <button class="play" id="playBtn">▶ PLAY</button>
+      <div class="hint">Walls wrap around · dodge the rocks &amp; your own tail</div>
+    </div>
+
+    <!-- PAUSE -->
+    <div class="overlay hidden" id="pauseScreen">
+      <div class="logo">⏸️</div>
+      <h1>Paused</h1>
+      <div class="row2">
+        <button class="play" id="resumeBtn">▶ RESUME</button>
+        <button class="ghost" id="pauseMenuBtn">Main Menu</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER / WIN -->
+    <div class="overlay hidden" id="overScreen">
+      <div class="logo" id="overLogo">💀</div>
+      <h2 id="overTitle">Game Over</h2>
+      <p class="big">Score <b id="finalScore">0</b></p>
+      <p id="overMsg"></p>
+      <div class="row2">
+        <button class="play" id="againBtn">↻ PLAY AGAIN</button>
+        <button class="ghost" id="overMenuBtn">Main Menu</button>
+      </div>
+    </div>
+  </div></div>
+
+  <div id="pad">
+    <div class="padgrid">
+      <span class="sp"></span><button data-dir="up">▲</button><span class="sp"></span>
+      <button data-dir="left">◀</button><span class="sp"></span><button data-dir="right">▶</button>
+      <span class="sp"></span><button data-dir="down">▼</button><span class="sp"></span>
+    </div>
+  </div>
+
+  <div class="credit">Math Mash · Number Snake</div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
